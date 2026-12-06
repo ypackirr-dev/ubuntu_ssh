@@ -1,0 +1,20 @@
+services:
+  ubuntu-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ubuntu26-ssh-docker
+    hostname: ubuntu26-server
+    privileged: true
+    restart: unless-stopped
+    ports:
+      - "${SSH_PORT:-2222}:22"
+    environment:
+      SSH_PASSWORD: "${SSH_PASSWORD:?Set SSH_PASSWORD in .env}"
+    volumes:
+      - ubuntu_home:/home/amir
+      - docker_data:/var/lib/docker
+
+volumes:
+  ubuntu_home:
+  docker_data:
